@@ -1,0 +1,18 @@
+﻿@model EcommerceApp.Models.Users.ApplicationUser
+
+@{
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "My Profile";
+}
+
+
+<div class="Container">
+    <h2>My Profile</h2>
+    <div class="card p-4 mt-3">
+        <h4>@Model.FullName</h4>
+
+        <p><strong>Email:</strong>@Model.Email</p>
+        <p><strong>Address:</strong>@Model.Address</p>
+        <p><strong>City:</strong>@Model.City</p>
+    </div>
+</div>

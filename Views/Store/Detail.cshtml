@@ -1,0 +1,25 @@
+﻿@model EcommerceApp.Models.Product
+@{
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+<div class="container">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card rounded">
+            <img src="@Model.ImagePath" class="img-fluid"/>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 p-4">
+                <h4>@Model.ProductName</h4>
+                <h5><i class="bi bi-currency-rupee"></i>@Model.Price</h5>
+                <p>@Model.Description</p>
+                <p>@Model.Category</p>
+            </div>
+            <div class="d-flex gap-2 mt-auto">
+                <a asp-action="Index" asp-controller="Store" class="btn btn-outline-info flex-fill"><i class="bi bi-shop"></i>Store</a>
+                <button class="btn btn-primary flex-fill"><i class="bi bi-cart-plus"></i></button>
+            </div>
+        </div>
+    </div>
+</div>

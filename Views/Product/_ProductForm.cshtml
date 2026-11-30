@@ -1,0 +1,37 @@
+﻿@model EcommerceApp.Models.ProductFormViewModel
+
+<div class="mb-3">
+    <label class="form-label" asp-for="ProductName">Product Name</label>
+    <input class="form-control" type="text" asp-for="ProductName" />
+    <span asp-validation-for="ProductName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label" asp-for="Price">Price</label>
+    <input class="form-control" type=number asp-for="Price" step="0.01" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label" asp-for="Description">Description</label>
+    <textarea class="form-control" asp-for="Description"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label" asp-for="Category">Category</label>
+    <input class="form-control" type="text" asp-for="Category" />
+    <span asp-validation-for="Category" class="text-danger"></span>
+</div>
+
+@if(!string.IsNullOrEmpty(Model.ExistingImagePath))
+{
+    <img src="@Model.ExistingImagePath" alt="Product Image" style="width:120px; height: 120px; object-fit: cover;"/>
+    
+}
+
+<div class="mb-3">
+    <label class="form-label" asp-for="ImageFile">ImageFile</label>
+    <input class="form-control" type="file" asp-for="ImageFile" />
+    <span asp-validation-for="ImageFile" class="text-danger"></span>
+</div>

@@ -1,0 +1,23 @@
+﻿@model EcommerceApp.Models.ProductFormViewModel
+
+@{
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div>
+    <h1>Update Product</h1>
+    <form method="post" enctype="multipart/form-data" asp-action="Edit" asp-controller="Product">
+        <input type="hidden" asp-for="ProductId"/>
+
+        <partial name="_ProductForm" model="Model"></partial>
+
+        <a asp-action="Index" asp-controller="Product" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+
+
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }

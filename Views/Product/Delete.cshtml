@@ -1,0 +1,40 @@
+﻿@model EcommerceApp.Models.Product
+
+@{
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div>
+    <h1>Delete Product</h1>
+    <form asp-action="DeleteConfirmed" asp-controller="Product" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="ProductId" readonly />
+        
+        <div class="mb-3">
+            <label class="form-label" asp-for="ProductName">Product Name</label>
+            <input class="form-control" type="text" asp-for="ProductName" readonly/>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" asp-for="Price">Price</label>
+            <input class="form-control" type=number asp-for="Price" step="0.01" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" asp-for="Description">Description</label>
+            <textarea class="form-control" asp-for="Description" readonly></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" asp-for="Category">Category</label>
+            <input class="form-control" type="text" asp-for="Category" readonly />
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="@Model.ImagePath" alt="Product Image" style="width:120px; height: 120px; object-fit: cover;"/>
+        }
+
+        <a asp-action="Index" asp-controller="Product" class="btn btn-primary">Cancel</a>
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+</div>

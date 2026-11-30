@@ -1,0 +1,23 @@
+﻿@model EcommerceApp.Models.ProductFormViewModel
+
+@{
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="col-md-6 mx-auto">
+<h1>Add New Product</h1>
+
+<form method="post" enctype="multipart/form-data" asp-action="Create" asp-controller="Product">
+
+    <partial name="_ProductForm" model="Model"></partial>
+
+        <a asp-action="Index" asp-controller="Product" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Add</button>
+
+</form>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

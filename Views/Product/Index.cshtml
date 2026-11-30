@@ -1,0 +1,194 @@
+﻿@model EcommerceApp.Models.ViewModels.ProductListViewModel;
+
+@{
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+    int startPage = Math.Max(2, Model.PageNumber - 1);
+    int endPage = Math.Min(Model.TotalPages - 1, Model.PageNumber + 2);
+}
+<div class="d-flex gap-2 mb-4">
+
+    <a asp-action="Index" asp-controller="Store"
+       class="btn btn-dark">
+        <i class="bi bi-house me-1"></i> Store
+    </a>
+
+    <a asp-action="Login" asp-controller="Account"
+       class="btn btn-outline-primary">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Login
+    </a>
+
+    <a asp-action="Register" asp-controller="Account"
+       class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i> Register
+    </a>
+
+</div>
+<div class="row align-items-center mb-4">
+
+    <div class="col-md-10">
+        <form method="get" asp-action="Index" asp-controller="Product"
+              class="row g-2 align-items-center">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="search"
+                       class="form-control"
+                       placeholder="Search products..." />
+            </div>
+
+
+            <div class="col-md-3">
+                <select name="sortOrder" class="form-select">
+                    <option value="">Default Sorting</option>
+                    <option value="price_asc" selected="@(Context.Request.Query["sortOrder"] == "price_asc")">Price: Low to High</option>
+                    <option value="price_desc" selected="@(Context.Request.Query["sortOrder"] == "price_desc")">Price: High to Low</option>
+                    <option value="name_asc" selected="@(Context.Request.Query["sortOrder"] == "name_asc")">Name: A to Z</option>
+                    <option value="name_desc" selected="@(Context.Request.Query["sortOrder"] == "name_desc")">Name: Z to A</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    <option value="Phone" selected="@(Context.Request.Query["category"]=="Phone")">Phone</option>
+                    <option value="Watches" selected = "@(Context.Request.Query["category"]=="Watches")">Watches</option>
+                    <option value="Gaming" selected = "@(Context.Request.Query["category"]=="Gaming")">Gaming</option>
+                    <option value="Accessories" selected ="@(Context.Request.Query["category"] == "Accessories")">Accessories</option>
+                    <option value="Laptop" selected="@(Context.Request.Query["category"] == "Laptop")">Laptop</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Apply
+                </button>
+
+                <a asp-action="Index" asp-controller="Product"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="col-md-2 text-md-end mt-2 mt-md-0">
+        <a class="btn btn-primary"
+           asp-action="Create"
+           asp-controller="Product">
+            Add Product
+        </a>
+    </div>
+
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>ProductID</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+                @foreach(var product in Model.Products)
+                {
+                    <tr>
+                        <td>@product.ProductId</td>
+                        <td>@product.ProductName</td>
+                        <td>@product.Price</td>
+                        <td><img src="@product.ImagePath" class="img-fluid rounded" style="max-width: 80px; height: 80px; object-fit:cover;"/></td>
+                        <td>@product.Category</td>
+                        <td><a class="btn btn-outline-primary" asp-action="Edit" asp-controller="Product" asp-route-id="@product.ProductId">Edit</a>
+                            <a class="btn btn-danger" asp-action="Delete" asp-controller="Product" asp-route-id="@product.ProductId">Delete</a></td>
+                    </tr>
+                }
+        </tbody>
+    </table>
+</div>
+
+
+@* // Pagination               *********************** *@
+
+<div class="d-flex justify-content-center mt-4">
+
+    @if(Model.TotalPages > 1)
+    {
+        <nav>
+            <ul class="pagination">
+
+                <li class="page-item @(Model.PageNumber == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pageNumber="@(Model.PageNumber - 1)"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-search="@Context.Request.Query["search"]"
+                       asp-route-sortOrder="@Context.Request.Query["sortOrder"]"
+                       asp-route-category =" @Context.Request.Query["category"]" >
+                        Previous
+                    </a>
+                </li>
+
+                <li class="page-item @(Model.PageNumber == 1 ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pageNumber="1"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-search="@Context.Request.Query["search"]"
+                       asp-route-sortOrder="@Context.Request.Query["sortOrder"]"
+                       asp-route-category ="@Context.Request.Query["category"]">1</a>
+                </li>
+
+                @if (startPage > 2)
+                {
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                }
+
+                @for (int i = startPage; i <= endPage; i++)
+                {
+                    <li class="page-item @(Model.PageNumber == i ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-pageNumber="@i"
+                           asp-route-pageSize="@Model.PageSize"
+                           asp-route-search="@Context.Request.Query["search"]"
+                           asp-route-sortOrder="@Context.Request.Query["sortOrder"]"
+                           asp-route-category="@Context.Request.Query["category"]">@i</a>
+                    </li>
+                }
+
+                @if (endPage < Model.TotalPages - 1)
+                {
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                }
+                <li class="page-item @(Model.PageNumber == Model.TotalPages ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pageNumber="@(Model.TotalPages)"
+                       asp-route-pageSize="@Model.PageSize"
+                       asp-route-search="@Context.Request.Query["search"]"
+                       asp-route-sortOrder="@Context.Request.Query["sortOrder"]"
+                       asp-route-category="@Context.Request.Query["category"]">@Model.TotalPages</a>
+                </li>
+
+                <li class="page-item @(Model.PageNumber == Model.TotalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pageNumber="@(Model.PageNumber + 1)"
+                       asp-route-pageSize="@(Model.PageSize)"
+                       asp-route-search="@Context.Request.Query["search"]"
+                       asp-route-sortOrder="@Context.Request.Query["sortOrder"]"
+                       asp-route-category="@Context.Request.Query["category"]">
+                        Next
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+
+</div>

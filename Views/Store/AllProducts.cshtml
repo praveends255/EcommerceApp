@@ -1,0 +1,79 @@
+﻿@model EcommerceApp.Models.ViewModels.ProductListViewModel
+@{
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+@{
+    ViewData["Title"] = "All Products";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">All Products</h2>
+
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-12 col-sm-6 col-lg-3 mb-4">
+                <div class="card h-100">
+                    <img src="@product.ImagePath"
+                         class="card-img-top"
+                         style="height:220px; object-fit:contain; padding:10px" />
+
+                    <div class="card-body">
+                        <h5>@product.ProductName</h5>
+                        <h6>₹@product.Price</h6>
+                        <p>@product.Category</p>
+
+                        <a asp-controller="Store"
+                           asp-action="Detail"
+                           asp-route-id="@product.ProductId"
+                           class="btn btn-outline-primary w-100">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    @if (Model.TotalPages > 1)
+{
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            @if (Model.PageNumber > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="AllProducts"
+                       asp-route-page="@(Model.PageNumber - 1)">
+                        Previous
+                    </a>
+                </li>
+            }
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="AllProducts"
+                       asp-route-page="@i">
+                        @i
+                    </a>
+                </li>
+            }
+
+            @if (Model.PageNumber < Model.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link"
+                       asp-action="AllProducts"
+                       asp-route-page="@(Model.PageNumber + 1)">
+                        Next
+                    </a>
+                </li>
+            }
+
+        </ul>
+    </nav>
+}
+</div>
