@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EcommerceApp.Controllers
 {
     [Authorize]
+    [AutoValidateAntiforgeryToken]
     public class CartController : Controller
     {
         private readonly AppDbContext _context;
@@ -122,8 +123,8 @@ namespace EcommerceApp.Controllers
 
             return RedirectToAction("Index");
         }
-    
 
+        [HttpPost]
         public async Task<IActionResult> DecreaseQuantity(int cartItemId)
         {
             var userId = _userManager.GetUserId(User);
@@ -173,3 +174,4 @@ namespace EcommerceApp.Controllers
         }
     }
 }
+    

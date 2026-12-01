@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace EcommerceApp.Controllers
 {
+    [AutoValidateAntiforgeryToken]
     public class AccountController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;

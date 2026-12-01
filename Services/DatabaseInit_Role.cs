@@ -52,17 +52,24 @@ namespace EcommerceApp.Services
                 }
             }
 
-            var adminUser = await userManager.FindByEmailAsync("praveenraghuvanshi1999@gmail.com");
+            var adminEmail = configuration["AdminSeed:Email"];
 
-            if(adminUser == null)
+            if (string.IsNullOrWhiteSpace(adminEmail))
+            {
+                throw new InvalidOperationException("Admin email is not configured.");
+            }
+
+            var adminUser = await userManager.FindByEmailAsync(adminEmail);
+
+            if (adminUser == null)
             {
                 adminUser = new ApplicationUser
                 {
-                    FullName = "Praveen Raghuvanshi",
-                    Email = "praveenraghuvanshi1999@gmail.com",
-                    UserName = "praveenraghuvanshi1999@gmail.com",
-                    Address = "Noida UP (India)",
-                    City = "Noida"
+                    FullName = "Administrator",
+                    Email = adminEmail,
+                    UserName = adminEmail,
+                    Address = string.Empty,
+                    City = string.Empty
                 };
                 var adminPassword = configuration["AdminSeed:Password"];
 

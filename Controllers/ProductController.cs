@@ -115,7 +115,10 @@ namespace EcommerceApp.Controllers
                 var newFileName = Guid.NewGuid().ToString() + Path.GetExtension(imageFile.FileName);
 
                 // Creating physical file path to save image.
-                var ImageFilePath = Path.Combine(_environment.WebRootPath, "images/products", newFileName);
+                var uploadFolder = Path.Combine(_environment.WebRootPath, "images/products");
+
+                Directory.CreateDirectory(uploadFolder);
+                var ImageFilePath = Path.Combine(uploadFolder, newFileName);
 
                 // Getting UserID
 
@@ -203,9 +206,13 @@ namespace EcommerceApp.Controllers
                 {
                     oldImageFullPath = Path.Combine(_environment.WebRootPath, product.ImagePath.TrimStart('/'));
                     var newFileName = Guid.NewGuid().ToString() + Path.GetExtension(model.ImageFile.FileName);
-                    var imageFileName = Path.Combine(_environment.WebRootPath, "images/products", newFileName);
+                    var uploadFolder = Path.Combine(_environment.WebRootPath, "images/products");
 
-                    using(var stream = System.IO.File.Create(imageFileName))
+                    Directory.CreateDirectory(uploadFolder);
+                    var imageFileName = Path.Combine(uploadFolder, newFileName);
+
+
+                    using (var stream = System.IO.File.Create(imageFileName))
                     {
                         model.ImageFile.CopyTo(stream);
                     }

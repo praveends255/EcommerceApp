@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EcommerceApp.Controllers
 {
     [Authorize(Roles="admin")]
+    [AutoValidateAntiforgeryToken]
     public class AdminController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
